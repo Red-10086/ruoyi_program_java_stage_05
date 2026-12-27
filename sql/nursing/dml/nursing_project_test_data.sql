@@ -1,0 +1,9 @@
+use xhzb;
+
+-- 清空旧数据
+TRUNCATE nursing_project;
+-- 添加新数据
+INSERT INTO `nursing_project` (`id`, `name`, `order_no`, `unit`, `price`, `image`, `nursing_requirement`, `status`, `create_by`, `update_by`, `remark`, `create_time`, `update_time`) VALUES (1, '修剪指甲', 1, '次', 10.00, 'https://itheim.oss-cn-beijing.aliyuncs.com/b6631465-1684-41fe-8ccd-0b027cb91e90.png', '根据老人身体状况，定期修剪手指甲、脚趾甲，避免过长、开裂或划伤皮肤。修剪时动作轻柔，仔细打磨边缘，兼顾舒适度与安全性，预防倒刺、嵌甲及感染。去', 1, '1', '1', NULL, '2024-08-29 16:51:50', '2026-03-21 13:04:21');
+INSERT INTO `nursing_project` (`id`, `name`, `order_no`, `unit`, `price`, `image`, `nursing_requirement`, `status`, `create_by`, `update_by`, `remark`, `create_time`, `update_time`) VALUES (2, '衣物清洁', 2, '件', 5.00, 'https://itheim.oss-cn-beijing.aliyuncs.com/41fc58d3-0627-4fa9-8459-906599aa1efa.png', '定时收集、分类清洗老人衣物、床单等织物，按材质选择合适洗涤方式。洗净后烘干、熨烫、整理归位，保持衣物干净、整洁、无异味，提升老人穿着舒适度。', 1, '1', '1', NULL, '2024-08-29 16:52:27', '2025-04-27 15:09:00');
+INSERT INTO `nursing_project` (`id`, `name`, `order_no`, `unit`, `price`, `image`, `nursing_requirement`, `status`, `create_by`, `update_by`, `remark`, `create_time`, `update_time`) VALUES (3, '整理床铺', 3, '次', 15.00, 'https://itheim.oss-cn-beijing.aliyuncs.com/e611fcc9-dc45-49ac-abeb-f2ea99c2cffc.png', '每日定时整理床铺，更换枕套、床单、被罩，保持床单位平整、干燥、无褶皱。及时清理床上杂物，为老人营造整洁、舒适、卫生的睡眠与休息环境。', 1, '1', '1', NULL, '2024-08-29 16:52:52', '2024-08-29 08:51:46');
+INSERT INTO `nursing_project` (`id`, `name`, `order_no`, `unit`, `price`, `image`, `nursing_requirement`, `status`, `create_by`, `update_by`, `remark`, `create_time`, `update_time`) VALUES (4, '助餐', 4, '餐', 15.00, 'https://itheim.oss-cn-beijing.aliyuncs.com/d91ba642-88e5-4c3d-8e50-a681ae3300e5.png', '根据老人饮食需求与身体状况，协助进食、饮水。对行动不便、吞咽困难者，提供喂食、喂水服务，注意温度、速度与营养搭配，确保老人安全、顺利进餐。', 1, '1', '1', NULL, '2024-08-29 16:53:29', '2024-08-29 08:52:24');
