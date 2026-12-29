@@ -1,6 +1,7 @@
 package com.xhzb.nursing.mapper;
 
 import java.util.List;
+import org.apache.ibatis.annotations.Param;
 import com.xhzb.nursing.domain.NursingLevel;
 
 /**
@@ -58,4 +59,22 @@ public interface NursingLevelMapper
      * @return 结果
      */
     public int deleteNursingLevelByIds(Long[] ids);
+
+    /**
+     * 统计等级名称占用数量
+     *
+     * @param name 等级名称
+     * @param excludeId 编辑时排除的等级ID
+     * @return 占用数量
+     */
+    public int countByName(@Param("name") String name, @Param("excludeId") Long excludeId);
+
+    /**
+     * 统计护理计划绑定数量，用于保证等级与计划一对一
+     *
+     * @param lplanId 护理计划ID
+     * @param excludeId 编辑时排除的等级ID
+     * @return 绑定数量
+     */
+    public int countByPlanId(@Param("lplanId") Long lplanId, @Param("excludeId") Long excludeId);
 }

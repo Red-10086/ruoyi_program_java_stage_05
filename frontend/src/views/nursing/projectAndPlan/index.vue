@@ -1,22 +1,6 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="计划id" prop="planId">
-        <el-input
-          v-model="queryParams.planId"
-          placeholder="请输入计划id"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="项目id" prop="projectId">
-        <el-input
-          v-model="queryParams.projectId"
-          placeholder="请输入项目id"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -67,21 +51,7 @@
 
     <el-table v-loading="loading" :data="projectAndPlanList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="序号" align="center" prop="id" />
-      <el-table-column label="计划id" align="center" prop="planId" />
-      <el-table-column label="项目id" align="center" prop="projectId" />
-      <el-table-column label="计划执行时间" align="center" prop="executeTime" />
-      <el-table-column label="执行周期" align="center" prop="executeCycle">
-        <template #default="scope">
-          <dict-tag :options="nursing_project_plan_execute_cycle" :value="scope.row.executeCycle"/>
-        </template>
-      </el-table-column>
-      <el-table-column label="执行频次" align="center" prop="executeFrequency" />
-      <el-table-column label="创建时间" align="center" prop="createTime" width="180">
-        <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
-        </template>
-      </el-table-column>
+      <el-table-column label="主键" align="center" prop="id" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['nursing:projectAndPlan:edit']">修改</el-button>
@@ -134,6 +104,11 @@
               <el-input v-model="form.executeFrequency" placeholder="请输入执行频次" />
             </el-form-item>
           </el-col>
+          <el-col :span="24">
+            <el-form-item label="备注" prop="remark">
+              <el-input v-model="form.remark" placeholder="请输入备注" />
+            </el-form-item>
+          </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -167,8 +142,6 @@ const data = reactive({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    planId: undefined,
-    projectId: undefined,
   },
   rules: {
     planId: [
@@ -185,6 +158,9 @@ const data = reactive({
     ],
     executeFrequency: [
       { required: true, message: "执行频次不能为空", trigger: "blur" }
+    ],
+    createTime: [
+      { required: true, message: "创建时间不能为空", trigger: "blur" }
     ],
   }
 })

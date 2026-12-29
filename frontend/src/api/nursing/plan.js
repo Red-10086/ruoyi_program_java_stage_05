@@ -9,6 +9,15 @@ export function listPlan(query) {
   })
 }
 
+// 查询护理等级可绑定的护理计划
+export function listPlanOptions(levelId) {
+  return request({
+    url: '/nursing/plan/options',
+    method: 'get',
+    params: { levelId }
+  })
+}
+
 // 查询护理计划详细
 export function getPlan(id) {
   return request({

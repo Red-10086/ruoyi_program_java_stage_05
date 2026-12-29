@@ -1,13 +1,14 @@
 package com.xhzb.nursing.mapper;
 
+import org.apache.ibatis.annotations.Param;
 import java.util.List;
 import com.xhzb.nursing.domain.NursingPlan;
 
 /**
  * 护理计划Mapper接口
  * 
- * @author ruoyi
- * @date 2026-12-26
+ * @author 伍原
+ * @date 2026-12-28
  */
 public interface NursingPlanMapper 
 {
@@ -58,4 +59,12 @@ public interface NursingPlanMapper
      * @return 结果
      */
     public int deleteNursingPlanByIds(Long[] ids);
+
+    /**
+     * 查询护理等级可绑定的计划：启用且未绑定，编辑时保留当前计划
+     *
+     * @param levelId 当前护理等级ID，新增时为空
+     * @return 可选护理计划
+     */
+    public List<NursingPlan> selectNursingPlanOptions(@Param("levelId") Long levelId);
 }

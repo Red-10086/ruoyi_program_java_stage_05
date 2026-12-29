@@ -25,8 +25,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectNursingProjectPlanList" parameterType="NursingProjectPlan" resultMap="NursingProjectPlanResult">
         <include refid="selectNursingProjectPlanVo"/>
         <where>  
-            <if test="planId != null "> and plan_id = #{planId}</if>
-            <if test="projectId != null "> and project_id = #{projectId}</if>
         </where>
     </select>
     
@@ -88,6 +86,33 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from nursing_project_plan where id in 
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
+        </foreach>
+    </delete>
+
+    <select id="countByProjectId" parameterType="Long" resultType="int">
+        select count(*) from nursing_project_plan where project_id = #{projectId}
+    </select>
+
+    <!-- 一条 INSERT 语句生成多组 VALUES，避免逐行访问数据库 -->
+    <insert id="batchInsertNursingProjectPlan">
+        insert into nursing_project_plan
+            (plan_id, project_id, execute_time, execute_cycle, execute_frequency,
+             create_time, create_by, remark)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.planId}, #{item.projectId}, #{item.executeTime}, #{item.executeCycle},
+             #{item.executeFrequency}, #{item.createTime}, #{item.createBy}, #{item.remark})
+        </foreach>
+    </insert>
+
+    <delete id="deleteNursingProjectPlanByPlanId" parameterType="Long">
+        delete from nursing_project_plan where plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteNursingProjectPlanByPlanIds">
+        delete from nursing_project_plan where plan_id in
+        <foreach collection="array" item="planId" open="(" separator="," close=")">
+            #{planId}
         </foreach>
     </delete>
 </mapper>

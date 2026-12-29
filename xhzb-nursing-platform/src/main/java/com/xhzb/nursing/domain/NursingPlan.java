@@ -1,5 +1,6 @@
 package com.xhzb.nursing.domain;
 
+import java.util.List;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.xhzb.common.annotation.Excel;
@@ -8,8 +9,8 @@ import com.xhzb.common.core.domain.BaseEntity;
 /**
  * 护理计划对象 nursing_plan
  * 
- * @author ruoyi
- * @date 2026-12-26
+ * @author 伍原
+ * @date 2026-12-28
  */
 public class NursingPlan extends BaseEntity
 {
@@ -25,9 +26,22 @@ public class NursingPlan extends BaseEntity
     @Excel(name = "名称")
     private String planName;
 
-    /** 状态 0禁用 1启用 */
-    @Excel(name = "状态 0禁用 1启用")
+    /** 护理计划状态 */
+    @Excel(name = "护理计划状态")
     private Long status;
+
+    /** 护理计划包含的项目及执行规则 */
+    private List<NursingProjectPlan> projectPlans;
+
+    public List<NursingProjectPlan> getProjectPlans()
+    {
+        return projectPlans;
+    }
+
+    public void setProjectPlans(List<NursingProjectPlan> projectPlans)
+    {
+        this.projectPlans = projectPlans;
+    }
 
     public void setId(Long id) 
     {

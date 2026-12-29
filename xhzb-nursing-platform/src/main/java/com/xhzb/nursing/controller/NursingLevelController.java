@@ -60,6 +60,16 @@ public class NursingLevelController extends BaseController
     }
 
     /**
+     * 查询全部护理等级，供其他模块下拉选择
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:level:list')")
+    @GetMapping("/all")
+    public AjaxResult all()
+    {
+        return success(nursingLevelService.selectNursingLevelList(new NursingLevel()));
+    }
+
+    /**
      * 获取护理等级详细信息
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:query')")
@@ -77,6 +87,7 @@ public class NursingLevelController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody NursingLevel nursingLevel)
     {
+        nursingLevel.setCreateBy(getUserId().toString());
         return toAjax(nursingLevelService.insertNursingLevel(nursingLevel));
     }
 
@@ -88,6 +99,7 @@ public class NursingLevelController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody NursingLevel nursingLevel)
     {
+        nursingLevel.setUpdateBy(getUserId().toString());
         return toAjax(nursingLevelService.updateNursingLevel(nursingLevel));
     }
 

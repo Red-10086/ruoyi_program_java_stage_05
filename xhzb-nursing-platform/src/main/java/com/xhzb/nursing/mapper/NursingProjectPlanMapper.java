@@ -6,8 +6,8 @@ import com.xhzb.nursing.domain.NursingProjectPlan;
 /**
  * 护理计划和项目关联表Mapper接口
  * 
- * @author ruoyi
- * @date 2026-12-27
+ * @author 伍原
+ * @date 2026-12-28
  */
 public interface NursingProjectPlanMapper 
 {
@@ -58,4 +58,16 @@ public interface NursingProjectPlanMapper
      * @return 结果
      */
     public int deleteNursingProjectPlanByIds(Long[] ids);
+
+    /** 统计护理项目被计划引用的数量 */
+    public int countByProjectId(Long projectId);
+
+    /** 一次插入多条护理项目关联 */
+    public int batchInsertNursingProjectPlan(List<NursingProjectPlan> projectPlans);
+
+    /** 删除指定计划下的全部护理项目关联 */
+    public int deleteNursingProjectPlanByPlanId(Long planId);
+
+    /** 批量删除多个计划的护理项目关联 */
+    public int deleteNursingProjectPlanByPlanIds(Long[] planIds);
 }

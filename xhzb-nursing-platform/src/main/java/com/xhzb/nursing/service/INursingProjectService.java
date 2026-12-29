@@ -27,6 +27,9 @@ public interface INursingProjectService
      */
     public List<NursingProject> selectNursingProjectList(NursingProject nursingProject);
 
+    /** 查询全部护理项目，供计划表单选择 */
+    public List<NursingProject> selectAllNursingProjects();
+
     /**
      * 新增护理项目
      * 

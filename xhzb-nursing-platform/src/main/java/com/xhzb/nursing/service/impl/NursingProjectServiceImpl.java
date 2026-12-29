@@ -2,9 +2,11 @@ package com.xhzb.nursing.service.impl;
 
 import java.util.List;
 import com.xhzb.common.utils.DateUtils;
+import com.xhzb.common.exception.ServiceException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.xhzb.nursing.mapper.NursingProjectMapper;
+import com.xhzb.nursing.mapper.NursingProjectPlanMapper;
 import com.xhzb.nursing.domain.NursingProject;
 import com.xhzb.nursing.service.INursingProjectService;
 
@@ -19,6 +21,9 @@ public class NursingProjectServiceImpl implements INursingProjectService
 {
     @Autowired
     private NursingProjectMapper nursingProjectMapper;
+
+    @Autowired
+    private NursingProjectPlanMapper nursingProjectPlanMapper;
 
     /**
      * 查询护理项目
@@ -51,6 +56,12 @@ public class NursingProjectServiceImpl implements INursingProjectService
      * @return 结果
      */
     @Override
+    public List<NursingProject> selectAllNursingProjects()
+    {
+        return nursingProjectMapper.selectAllNursingProjects();
+    }
+
+    @Override
     public int insertNursingProject(NursingProject nursingProject)
     {
         nursingProject.setCreateTime(DateUtils.getNowDate());
@@ -79,6 +90,10 @@ public class NursingProjectServiceImpl implements INursingProjectService
     @Override
     public int deleteNursingProjectByIds(Long[] ids)
     {
+        for (Long id : ids)
+        {
+            ensureProjectNotUsed(id);
+        }
         return nursingProjectMapper.deleteNursingProjectByIds(ids);
     }
 
@@ -91,6 +106,15 @@ public class NursingProjectServiceImpl implements INursingProjectService
     @Override
     public int deleteNursingProjectById(Long id)
     {
+        ensureProjectNotUsed(id);
         return nursingProjectMapper.deleteNursingProjectById(id);
+    }
+
+    private void ensureProjectNotUsed(Long id)
+    {
+        if (nursingProjectPlanMapper.countByProjectId(id) > 0)
+        {
+            throw new ServiceException("护理项目已加入护理计划，请先从计划中移除");
+        }
     }
 }

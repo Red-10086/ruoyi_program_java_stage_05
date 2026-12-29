@@ -12,5 +12,6 @@ create table `nursing_level` (
   `remark` varchar(255) character set utf8mb4 collate utf8mb4_0900_ai_ci default null comment '备注',
   `update_time` datetime default current_timestamp on update current_timestamp comment '更新时间',
   primary key (`id`) using btree,
-  unique key `name` (`name`) using btree
+  unique key `name` (`name`) using btree,
+  unique key `uk_nursing_level_lplan_id` (`lplan_id`) using btree
 ) engine=innodb auto_increment=100 default charset=utf8mb4 collate=utf8mb4_0900_ai_ci row_format=dynamic comment='护理等级表';

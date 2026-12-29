@@ -6,8 +6,8 @@ import com.xhzb.nursing.domain.NursingPlan;
 /**
  * 护理计划Service接口
  * 
- * @author ruoyi
- * @date 2026-12-26
+ * @author 伍原
+ * @date 2026-12-28
  */
 public interface INursingPlanService 
 {
@@ -26,6 +26,14 @@ public interface INursingPlanService
      * @return 护理计划集合
      */
     public List<NursingPlan> selectNursingPlanList(NursingPlan nursingPlan);
+
+    /**
+     * 查询护理等级可绑定的计划
+     *
+     * @param levelId 当前护理等级ID，新增时为空
+     * @return 可选护理计划
+     */
+    public List<NursingPlan> selectNursingPlanOptions(Long levelId);
 
     /**
      * 新增护理计划

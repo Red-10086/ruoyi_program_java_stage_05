@@ -24,8 +24,8 @@ import com.xhzb.common.core.page.TableDataInfo;
 /**
  * 护理计划和项目关联表Controller
  * 
- * @author ruoyi
- * @date 2026-12-27
+ * @author 伍原
+ * @date 2026-12-28
  */
 @RestController
 @RequestMapping("/nursing/projectAndPlan")

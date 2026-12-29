@@ -25,8 +25,11 @@ public class NursingLevel extends BaseEntity
     private String name;
 
     /** 护理计划ID */
-    @Excel(name = "护理计划ID")
     private Long lplanId;
+
+    /** 护理计划名称（联合查询） */
+    @Excel(name = "护理计划")
+    private String planName;
 
     /** 护理费用 */
     @Excel(name = "护理费用")
@@ -70,6 +73,16 @@ public class NursingLevel extends BaseEntity
         return lplanId;
     }
 
+    public String getPlanName()
+    {
+        return planName;
+    }
+
+    public void setPlanName(String planName)
+    {
+        this.planName = planName;
+    }
+
     public void setFee(BigDecimal fee) 
     {
         this.fee = fee;
@@ -106,6 +119,7 @@ public class NursingLevel extends BaseEntity
             .append("id", getId())
             .append("name", getName())
             .append("lplanId", getLplanId())
+            .append("planName", getPlanName())
             .append("fee", getFee())
             .append("status", getStatus())
             .append("description", getDescription())

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.xhzb.common.annotation.Log;
 import com.xhzb.common.core.controller.BaseController;
@@ -24,8 +25,8 @@ import com.xhzb.common.core.page.TableDataInfo;
 /**
  * 护理计划Controller
  * 
- * @author ruoyi
- * @date 2026-12-26
+ * @author 伍原
+ * @date 2026-12-28
  */
 @RestController
 @RequestMapping("/nursing/plan")
@@ -60,6 +61,16 @@ public class NursingPlanController extends BaseController
     }
 
     /**
+     * 获取护理等级可选护理计划，仅返回未绑定计划和编辑时的当前计划
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:level:list')")
+    @GetMapping("/options")
+    public AjaxResult options(@RequestParam(value = "levelId", required = false) Long levelId)
+    {
+        return success(nursingPlanService.selectNursingPlanOptions(levelId));
+    }
+
+    /**
      * 获取护理计划详细信息
      */
     @PreAuthorize("@ss.hasPermi('nursing:plan:query')")
@@ -77,6 +88,7 @@ public class NursingPlanController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody NursingPlan nursingPlan)
     {
+        nursingPlan.setCreateBy(getUserId().toString());
         return toAjax(nursingPlanService.insertNursingPlan(nursingPlan));
     }
 
@@ -88,6 +100,7 @@ public class NursingPlanController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody NursingPlan nursingPlan)
     {
+        nursingPlan.setUpdateBy(getUserId().toString());
         return toAjax(nursingPlanService.updateNursingPlan(nursingPlan));
     }
 

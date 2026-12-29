@@ -33,33 +33,41 @@
       >新增护理项目</el-button>
     </div>
 
-    <el-table v-loading="loading" :data="projectList">
-      <el-table-column type="index" label="序号" width="80" align="center" />
-      <el-table-column label="名称" prop="name" min-width="120" show-overflow-tooltip />
-      <el-table-column label="排序号" prop="orderNo" width="90" align="center" />
-      <el-table-column label="单位" prop="unit" width="100" align="center" />
-      <el-table-column label="价格（元）" prop="price" width="110" align="center" />
-      <el-table-column label="图片" prop="image" width="90" align="center">
+    <el-table v-loading="loading" :data="projectList" class="project-table">
+      <el-table-column type="index" label="序号" width="65" align="center" :index="indexMethod" />
+      <el-table-column label="名称" prop="name" width="105" show-overflow-tooltip />
+      <el-table-column label="排序号" prop="orderNo" width="75" align="center" />
+      <el-table-column label="单位" prop="unit" width="60" align="center" />
+      <el-table-column label="价格（元）" prop="price" width="95" align="center" />
+      <el-table-column label="图片" prop="image" width="70" align="center">
         <template #default="scope">
           <image-preview v-if="scope.row.image" :src="scope.row.image" :width="40" :height="40" />
         </template>
       </el-table-column>
-      <el-table-column label="护理要求" prop="nursingRequirement" min-width="180" show-overflow-tooltip />
-      <el-table-column label="创建时间" prop="createTime" width="180" align="center">
+      <el-table-column label="护理要求" prop="nursingRequirement" width="130" show-overflow-tooltip>
+        <template #default="scope">
+          <el-tooltip :content="scope.row.nursingRequirement || '无'" placement="top" :show-after="300">
+            <span>{{ formatRequirement(scope.row.nursingRequirement) }}</span>
+          </el-tooltip>
+        </template>
+      </el-table-column>
+      <el-table-column label="创建时间" prop="createTime" width="165" align="center">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="状态" prop="status" width="90" align="center">
+      <el-table-column label="状态" prop="status" width="70" align="center">
         <template #default="scope">
-          <dict-tag :options="nursing_project_status" :value="scope.row.status" />
+          <el-tag :type="Number(scope.row.status) === 1 ? 'success' : 'danger'" effect="light">
+            {{ Number(scope.row.status) === 1 ? '启用' : '禁用' }}
+          </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="220" fixed="right" align="center">
+      <el-table-column label="操作" width="180" fixed="right" align="center">
         <template #default="scope">
           <el-button link type="primary" @click="handleUpdate(scope.row)" v-hasPermi="['nursing:project:edit']">修改</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['nursing:project:remove']">删除</el-button>
-          <el-button link type="primary" @click="handleStatusChange(scope.row)" v-hasPermi="['nursing:project:edit']">
+          <el-button link :type="Number(scope.row.status) === 1 ? 'warning' : 'success'" @click="handleStatusChange(scope.row)" v-hasPermi="['nursing:project:edit']">
             {{ Number(scope.row.status) === 1 ? '禁用' : '启用' }}
           </el-button>
         </template>
@@ -74,7 +82,7 @@
       @pagination="getList"
     />
 
-    <el-dialog :title="title" v-model="open" width="600px" append-to-body destroy-on-close>
+    <el-dialog :title="title" v-model="open" width="600px" append-to-body destroy-on-close @closed="reset">
       <el-form ref="projectRef" :model="form" :rules="rules" label-width="100px" class="project-form">
         <el-form-item label="名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入" maxlength="10" show-word-limit />
@@ -131,7 +139,7 @@
       <template #footer>
         <div class="dialog-footer">
           <el-button @click="cancel">取 消</el-button>
-          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button type="primary" :loading="submitting" @click="submitForm">确 定</el-button>
         </div>
       </template>
     </el-dialog>
@@ -147,6 +155,7 @@ const { nursing_project_status } = useDict('nursing_project_status')
 const projectList = ref([])
 const open = ref(false)
 const loading = ref(true)
+const submitting = ref(false)
 const total = ref(0)
 const title = ref("")
 
@@ -165,6 +174,16 @@ const data = reactive({
     ],
     price: [
       { required: true, message: "价格不能为空", trigger: "change" }
+    ],
+    unit: [
+      { required: true, message: "单位不能为空", trigger: "blur" },
+      { max: 5, message: "单位不能超过5个字符", trigger: "blur" }
+    ],
+    orderNo: [
+      { required: true, message: "排序号不能为空", trigger: "change" }
+    ],
+    status: [
+      { required: true, message: "状态不能为空", trigger: "change" }
     ],
     image: [
       { required: true, message: "图片不能为空", trigger: "change" }
@@ -192,7 +211,6 @@ function getList() {
 /** 取消按钮 */
 function cancel() {
   open.value = false
-  reset()
 }
 
 /** 表单重置 */
@@ -222,6 +240,17 @@ function resetQuery() {
   handleQuery()
 }
 
+/** 护理要求最多展示五个字，悬浮可查看完整内容 */
+function formatRequirement(value) {
+  if (!value) return "无"
+  return value.length > 5 ? `${value.slice(0, 5)}...` : value
+}
+
+/** 计算跨页连续序号 */
+function indexMethod(index) {
+  return (queryParams.value.pageNum - 1) * queryParams.value.pageSize + index + 1
+}
+
 /** 新增按钮操作 */
 function handleAdd() {
   reset()
@@ -233,7 +262,12 @@ function handleAdd() {
 function handleUpdate(row) {
   reset()
   getProject(row.id).then(response => {
-    form.value = response.data
+    form.value = {
+      ...response.data,
+      status: Number(response.data.status),
+      orderNo: Number(response.data.orderNo),
+      price: Number(response.data.price)
+    }
     open.value = true
     title.value = "修改护理项目"
   })
@@ -241,22 +275,22 @@ function handleUpdate(row) {
 
 /** 提交按钮 */
 function submitForm() {
+  if (submitting.value) return
+  submitting.value = true
   proxy.$refs["projectRef"].validate(valid => {
-    if (valid) {
-      if (form.value.id != null) {
-        updateProject(form.value).then(() => {
-          proxy.$modal.msgSuccess("修改成功")
-          open.value = false
-          getList()
-        })
-      } else {
-        addProject(form.value).then(() => {
-          proxy.$modal.msgSuccess("新增成功")
-          open.value = false
-          getList()
-        })
-      }
+    if (!valid) {
+      submitting.value = false
+      return
     }
+    const editing = form.value.id != null
+      const request = editing ? updateProject(form.value) : addProject(form.value)
+      request.then(() => {
+        proxy.$modal.msgSuccess(editing ? "修改成功" : "新增成功")
+        open.value = false
+        getList()
+      }).finally(() => {
+        submitting.value = false
+      })
   })
 }
 
@@ -277,6 +311,9 @@ function handleDelete(row) {
   proxy.$modal.confirm(`是否确认删除护理项目“${row.name}”？`).then(() => {
     return delProject(row.id)
   }).then(() => {
+    if (projectList.value.length === 1 && queryParams.value.pageNum > 1) {
+      queryParams.value.pageNum--
+    }
     getList()
     proxy.$modal.msgSuccess("删除成功")
   }).catch(() => {})
@@ -306,6 +343,10 @@ getList()
     margin-bottom: 16px;
   }
 
+  .project-table {
+    width: 100%;
+  }
+
   .project-form {
     padding-right: 20px;
 
@@ -321,6 +362,12 @@ getList()
 
   .order-input {
     width: 150px !important;
+  }
+}
+@media (max-width: 768px) {
+  .project-page .query-form .el-input,
+  .project-page .query-form .el-select {
+    width: 210px;
   }
 }
 </style>

@@ -17,6 +17,9 @@ import com.xhzb.common.core.controller.BaseController;
 import com.xhzb.common.core.domain.AjaxResult;
 import com.xhzb.common.enums.BusinessType;
 import com.xhzb.nursing.domain.NursingProject;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 import com.xhzb.nursing.service.INursingProjectService;
 import com.xhzb.common.utils.poi.ExcelUtil;
 import com.xhzb.common.core.page.TableDataInfo;
@@ -59,6 +62,21 @@ public class NursingProjectController extends BaseController
         util.exportExcel(response, list, "护理项目数据");
     }
 
+    @PreAuthorize("@ss.hasPermi('nursing:project:list')")
+    @GetMapping("/all")
+    public AjaxResult all()
+    {
+        List<Map<String, Object>> options = nursingProjectService.selectAllNursingProjects().stream()
+                .map(project -> {
+                    Map<String, Object> option = new LinkedHashMap<>();
+                    option.put("label", project.getName());
+                    option.put("value", project.getId());
+                    return option;
+                })
+                .collect(Collectors.toList());
+        return success(options);
+    }
+
     /**
      * 获取护理项目详细信息
      */
@@ -66,8 +84,7 @@ public class NursingProjectController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return success(nursingProjectService.selectNursingProjectById(id));
-    }
+        return success(nursingProjectService.selectNursingProjectById(id));    }
 
     /**
      * 新增护理项目
@@ -77,6 +94,7 @@ public class NursingProjectController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody NursingProject nursingProject)
     {
+        nursingProject.setCreateBy(getUserId().toString());
         return toAjax(nursingProjectService.insertNursingProject(nursingProject));
     }
 
@@ -88,6 +106,7 @@ public class NursingProjectController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody NursingProject nursingProject)
     {
+        nursingProject.setUpdateBy(getUserId().toString());
         return toAjax(nursingProjectService.updateNursingProject(nursingProject));
     }
 

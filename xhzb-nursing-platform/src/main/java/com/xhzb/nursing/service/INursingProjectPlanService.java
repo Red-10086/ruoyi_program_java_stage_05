@@ -6,8 +6,8 @@ import com.xhzb.nursing.domain.NursingProjectPlan;
 /**
  * 护理计划和项目关联表Service接口
  * 
- * @author ruoyi
- * @date 2026-12-27
+ * @author 伍原
+ * @date 2026-12-28
  */
 public interface INursingProjectPlanService 
 {

@@ -27,6 +27,9 @@ public interface NursingProjectMapper
      */
     public List<NursingProject> selectNursingProjectList(NursingProject nursingProject);
 
+    /** 查询全部护理项目 */
+    public List<NursingProject> selectAllNursingProjects();
+
     /**
      * 新增护理项目
      * 

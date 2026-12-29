@@ -30,8 +30,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
             <if test="status != null "> and status = #{status}</if>
         </where>
+        order by order_no asc, id asc
     </select>
     
+    <select id="selectAllNursingProjects" resultMap="NursingProjectResult">
+        <include refid="selectNursingProjectVo"/>
+        order by order_no asc, id asc
+    </select>
+
     <select id="selectNursingProjectById" parameterType="Long" resultMap="NursingProjectResult">
         <include refid="selectNursingProjectVo"/>
         where id = #{id}
@@ -79,10 +85,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="image != null and image != ''">image = #{image},</if>
             <if test="nursingRequirement != null and nursingRequirement != ''">nursing_requirement = #{nursingRequirement},</if>
             <if test="status != null">status = #{status},</if>
-            <if test="createBy != null">create_by = #{createBy},</if>
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="remark != null">remark = #{remark},</if>
-            <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
         </trim>
         where id = #{id}

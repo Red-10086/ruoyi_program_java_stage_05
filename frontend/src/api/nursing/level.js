@@ -9,6 +9,14 @@ export function listLevel(query) {
   })
 }
 
+// 查询全部护理等级
+export function allLevel() {
+  return request({
+    url: '/nursing/level/all',
+    method: 'get'
+  })
+}
+
 // 查询护理等级详细
 export function getLevel(id) {
   return request({

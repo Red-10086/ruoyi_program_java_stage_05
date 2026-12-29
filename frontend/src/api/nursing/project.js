@@ -9,6 +9,14 @@ export function listProject(query) {
   })
 }
 
+// 查询全部护理项目，供护理计划选择
+export function allProject() {
+  return request({
+    url: '/nursing/project/all',
+    method: 'get'
+  })
+}
+
 // 查询护理项目详细
 export function getProject(id) {
   return request({
